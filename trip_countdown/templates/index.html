@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Countdown</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="theme-toggle">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+        <span class="label-text">🌙 Toggle Dark Mode</span>
+    </div>
+
+    <div class="countdown-container">
+        <h1>🌄 Munnar School Trip Countdown</h1>
+        <h2 id="countdown"></h2>
+    </div>
+
+    <script>
+        const countdown = document.getElementById("countdown");
+        const tripDate = new Date("October 3, 2025 05:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = tripDate - now;
+
+            if (distance < 0) {
+                countdown.innerHTML = "🎉 The trip has started!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }, 1000);
+
+        // Theme toggle logic
+        const toggle = document.getElementById("themeToggle");
+        const html = document.documentElement;
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+            html.setAttribute("data-theme", savedTheme);
+            toggle.checked = savedTheme === "dark";
+        }
+
+        toggle.addEventListener("change", () => {
+            const theme = toggle.checked ? "dark" : "light";
+            html.setAttribute("data-theme", theme);
+            localStorage.setItem("theme", theme);
+        });
+    </script>
+</body>
+</html>

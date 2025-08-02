@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - School Trip Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>🚍 Trip Login Portal</h2>
+        <p class="subtitle">Enter your school trip credentials to continue</p>
+        <form method="POST">
+            <label for="username">Username</label>
+            <input 
+                type="text" 
+                name="username" 
+                id="username" 
+                placeholder="fearless boys" 
+                required 
+            >
+
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                name="password" 
+                id="password" 
+                placeholder="wonderla munar" 
+                required 
+            >
+
+            <div class="show-password">
+                <input type="checkbox" id="togglePassword">
+                <label for="togglePassword">Show Password</label>
+            </div>
+
+            <button type="submit">Login</button>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </form>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('togglePassword');
+        const passwordField = document.getElementById('password');
+
+        toggle.addEventListener('change', () => {
+            passwordField.type = toggle.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+</html>
